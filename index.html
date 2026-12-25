@@ -381,7 +381,8 @@
         <p id="aviso" role="status"></p>
       </section>
 
-      <section aria-label="Banco de mensajes">
+      <!-- Oculto a petición: quita "hidden" para volver a mostrar "Ver todos (50)" -->
+      <section aria-label="Banco de mensajes" hidden>
         <button id="ver-todos" class="btn" type="button" aria-expanded="false" aria-controls="banco">📚 Ver todos (50)</button>
         <div id="banco" hidden>
           <input id="buscar" type="search" placeholder="Buscar: familia, esperanza, trabajo…" aria-label="Buscar mensajes" autocomplete="off">
