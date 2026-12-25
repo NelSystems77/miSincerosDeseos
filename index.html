@@ -239,6 +239,23 @@
 
   .firma { text-align: center; font-size: 20px; padding-top: 16px;
            border-top: 1px solid rgba(120, 149, 180, .35); }
+  /* ---------- Buzón ---------- */
+  #buzon h2 { font: 700 clamp(22px, 6vw, 28px)/1.3 var(--serif); color: var(--oro-claro); }
+  #buzon fieldset { border: 0; margin: 16px 0 12px; min-width: 0; }
+  #buzon legend { margin: 0 auto 8px; color: var(--tenue); font-size: 14px; }
+  .opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .opciones input { position: absolute; opacity: 0; }
+  .opciones span { display: block; padding: 10px; border: 1px solid var(--borde); border-radius: 14px; cursor: pointer; }
+  .opciones input:checked + span { background: var(--oro); color: #1b1303; font-weight: 700; }
+  .opciones input:focus-visible + span { outline: 3px solid var(--oro-claro); outline-offset: 2px; }
+  .campo { width: 100%; display: block; margin-top: 10px; padding: 12px 16px; border: 1px solid var(--borde);
+           border-radius: 14px; background: rgba(9, 17, 33, .7); color: inherit; font: 16px var(--sans); }
+  textarea.campo { resize: vertical; min-height: 100px; }
+  .trampa { position: absolute; left: -9999px; }
+  #enviar { width: 100%; margin-top: 12px; }
+  #estado-buzon { min-height: 1.6em; margin-top: 8px; color: var(--oro-claro); font-size: 14px; }
+  #arbol-regalos { font-size: 24px; line-height: 1.5; overflow-wrap: anywhere; }
+
   /* ---------- Pie ---------- */
   footer {
     text-align: center;
@@ -372,6 +389,29 @@
           <p id="conteo" role="status"></p>
           <ul id="lista"></ul>
         </div>
+      </section>
+
+      <!-- Buzón: visible solo cuando BUZON_URL está configurada -->
+      <section id="buzon" class="panel" aria-labelledby="titulo-buzon" hidden>
+        <h2 id="titulo-buzon">📬 Buzón para NelSystems</h2>
+        <p>¿Me dejas un regalo de vuelta? Solo yo leeré tu mensaje.</p>
+        <p id="arbol-regalos" role="img" hidden></p>
+        <form id="formulario">
+          <fieldset>
+            <legend>Elige tu regalo</legend>
+            <div class="opciones">
+            <label><input type="radio" name="regalo" value="amor" checked><span>❤️ Amor</span></label>
+            <label><input type="radio" name="regalo" value="salud"><span>🌿 Salud</span></label>
+            <label><input type="radio" name="regalo" value="paz"><span>🕊️ Paz</span></label>
+            <label><input type="radio" name="regalo" value="prosperidad"><span>🌟 Prosperidad</span></label>
+            </div>
+          </fieldset>
+          <input class="campo" name="de" maxlength="40" placeholder="Tu nombre (opcional)" aria-label="Tu nombre" autocomplete="name">
+          <textarea class="campo" name="mensaje" maxlength="400" required placeholder="Escribe tu mensaje…" aria-label="Tu mensaje"></textarea>
+          <input class="trampa" name="web" tabindex="-1" aria-hidden="true" autocomplete="off">
+          <button id="enviar" class="btn btn-oro" type="submit">🎁 Enviar mi regalo</button>
+          <p id="estado-buzon" role="status"></p>
+        </form>
       </section>
 
       <p class="firma">Te desea NelSystems</p>
@@ -590,6 +630,53 @@
     $('ver-todos').setAttribute('aria-expanded', abrir);
     $('ver-todos').textContent = abrir ? '✕ Ocultar mensajes' : `📚 Ver todos (${MENSAJES.length})`;
     if (abrir) pintarLista();
+  });
+
+  /* ---------- Buzón para NelSystems ---------- */
+  // Pega aquí la URL de tu aplicación web de Apps Script (termina en /exec)
+  const BUZON_URL = '';
+  const ICONOS = { amor: '❤️', salud: '🌿', paz: '🕊️', prosperidad: '🌟' };
+  let recibidos = [];
+
+  function pintarRegalos() {
+    const arbol = $('arbol-regalos');
+    arbol.hidden = !recibidos.length;
+    arbol.textContent = '🎄 ' + recibidos.slice(-30).map(r => ICONOS[r] || '🎁').join(' ');
+    arbol.setAttribute('aria-label', `${recibidos.length} regalos recibidos`);
+  }
+
+  if (BUZON_URL) {
+    $('buzon').hidden = false;
+    fetch(BUZON_URL)
+      .then(r => r.json())
+      .then(d => { recibidos = d.regalos.concat(recibidos); pintarRegalos(); })
+      .catch(() => { /* sin árbol, el formulario sigue funcionando */ });
+  }
+
+  $('formulario').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target;
+    const datos = Object.fromEntries(new FormData(f));
+    if (!datos.mensaje.trim()) {
+      $('estado-buzon').textContent = 'Escribe un mensaje antes de enviar.';
+      return;
+    }
+    $('enviar').disabled = true;
+    $('estado-buzon').textContent = 'Enviando…';
+    try {
+      // Sin cabeceras propias: así Apps Script acepta la petición sin preflight CORS
+      const r = await fetch(BUZON_URL, { method: 'POST', body: JSON.stringify(datos) });
+      if (!(await r.json()).ok) throw new Error('rechazado');
+      f.reset();
+      recibidos.push(datos.regalo);
+      pintarRegalos();
+      $('estado-buzon').textContent = '✓ ¡Regalo entregado! Gracias de corazón.';
+      if (navigator.vibrate) navigator.vibrate(60);
+      rafaga();
+    } catch {
+      $('estado-buzon').textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.';
+    }
+    $('enviar').disabled = false;
   });
 
   /* ---------- Nieve en canvas ---------- */
