@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060d20">
+  <title>¡Feliz Navidad y próspero 2027! 🎁 | NelSystems</title>
+  <meta name="description" content="Tienes un regalo: amor, salud, paz y prosperidad. Ábrelo y descubre un mensaje para ti.">
+
+  <!-- Vista previa al compartir (WhatsApp exige URLs absolutas).
+       Si cambia el nombre del repositorio o el dominio, actualiza estas URLs. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="NelSystems">
+  <meta property="og:url" content="https://nelsystems77.github.io/miSincerosDeseos/">
+  <meta property="og:title" content="🎁 Tienes un regalo de Navidad">
+  <meta property="og:description" content="¡Feliz Navidad y próspero 2027! Ábrelo y descubre un mensaje para ti.">
+  <meta property="og:image" content="https://nelsystems77.github.io/miSincerosDeseos/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Caja de regalo dorada sobre un cielo nocturno con nieve: ¡Feliz Navidad!">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+
+<style>
+  /* ---------- Base ---------- */
+  :root {
+    --noche: #060d20;
+    --azul: #0f2147;
+    --panel: rgba(16, 32, 68, .72);
+    --borde: rgba(240, 196, 108, .22);
+    --oro: #f0c46c;
+    --oro-claro: #ffe6ae;
+    --texto: #eef2fb;
+    --tenue: #a9b6d3;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { background: var(--noche); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    font-family: var(--sans);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+  /* Cielo fijo (más fiable en iOS que background-attachment: fixed) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse at 50% -10%, #1d3a73 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 80%, rgba(240, 196, 108, .10) 0%, transparent 45%),
+      linear-gradient(180deg, var(--azul), var(--noche) 70%);
+  }
+  #nieve { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* ---------- Botones y campos ---------- */
+  button, input { font: inherit; color: inherit; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 20px;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .05);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .18s, background-color .18s, box-shadow .18s;
+  }
+  .btn:hover { background: rgba(240, 196, 108, .14); }
+  .btn:active { transform: scale(.96); }
+  .btn-oro {
+    border: 0;
+    background: linear-gradient(135deg, var(--oro-claro), var(--oro) 55%, #d99f3d);
+    color: #1b1303;
+    font-weight: 700;
+    box-shadow: 0 8px 28px rgba(240, 196, 108, .28);
+  }
+  .btn-oro:hover { background: linear-gradient(135deg, #fff0cc, var(--oro) 60%, #d99f3d); box-shadow: 0 10px 34px rgba(240, 196, 108, .42); }
+  :focus-visible { outline: 3px solid var(--oro-claro); outline-offset: 3px; }
+
+  /* ---------- Bloque de código ---------- */
+  .codigo {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: rgba(4, 10, 26, .82);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  }
+  .codigo-barra {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--borde);
+    font: 12px var(--mono);
+    color: var(--tenue);
+  }
+  .codigo-barra i { width: 10px; height: 10px; border-radius: 50%; background: #e86a6a; }
+  .codigo-barra i:nth-child(2) { background: var(--oro); }
+  .codigo-barra i:nth-child(3) { background: #6fcf97; margin-right: 8px; }
+  .codigo pre {
+    padding: 14px;
+    font: clamp(12px, 3.3vw, 14px)/1.7 var(--mono);
+    white-space: pre-wrap;           /* evita scroll horizontal en móviles */
+    overflow-wrap: anywhere;
+  }
+  .k { color: #c9a2ff; }  /* palabra clave */
+  .f { color: #7cc4ff; }  /* nombre */
+  .s { color: var(--oro-claro); }  /* texto */
+  .c { color: #7f8db0; }  /* comentario */
+
+  /* ---------- Pantalla de bienvenida ---------- */
+  #bienvenida { text-align: center; max-width: 460px; width: 100%; margin: 0 auto; transition: opacity .5s, transform .5s; }
+  #bienvenida.saliendo { opacity: 0; transform: scale(1.06); }
+  .antetitulo { color: var(--oro); font-size: 13px; letter-spacing: .24em; text-transform: uppercase; }
+  #bienvenida h1 { font: 400 clamp(28px, 8vw, 40px)/1.2 var(--serif); margin: 8px 0 12px; }
+  .regalo { width: 150px; height: 150px; display: block; margin: 0 auto 20px; overflow: visible; animation: flotar 3.6s ease-in-out infinite; }
+  .tapa { transform-box: fill-box; transform-origin: 20% 100%; transition: transform .55s cubic-bezier(.3, 1.6, .5, 1); }
+  .saliendo .tapa { transform: translateY(-26px) rotate(-18deg); }
+  #abrir { margin: 22px 0 0; min-width: 220px; font-size: 18px; }
+  @keyframes flotar { 50% { transform: translateY(-8px); } }
+
+  /* ---------- Experiencia principal ---------- */
+  #regalos > * + * { margin-top: 24px; }
+  .cabecera { text-align: center; }
+  .cabecera h1 {
+    font: 700 clamp(36px, 11vw, 66px)/1.1 var(--serif);
+    color: var(--oro-claro);
+    text-shadow: 0 0 34px rgba(240, 196, 108, .45);
+  }
+  .cabecera h1:focus { outline: none; }
+  .cabecera p { font: italic 400 clamp(20px, 6vw, 30px) var(--serif); }
+  .destello { color: var(--oro); letter-spacing: .6em; padding-left: .6em; animation: brillar 2.8s ease-in-out infinite; }
+  @keyframes brillar { 50% { opacity: .35; } }
+
+  .panel {
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    background: var(--panel);
+    padding: 22px 18px;
+    text-align: center;
+  }
+  .etiqueta {
+    display: inline-block;
+    padding: 2px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--oro);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  #mensaje { font: 400 clamp(20px, 5.4vw, 27px)/1.5 var(--serif); margin: 14px 0 6px; overflow-wrap: break-word; }
+  #numero { color: var(--tenue); font-size: 13px; }
+  .entrando { animation: entrar .55s ease both; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .acciones .btn { flex: 1 1 240px; }
+  .acciones .btn-oro { flex-basis: 100%; }
+  #aviso { min-height: 1.6em; margin-top: 10px; color: var(--oro-claro); font-size: 14px; }
+  #ver-todos { width: 100%; }
+
+  /* ---------- Banco completo ---------- */
+  #banco { margin-top: 14px; }
+  #buscar {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: rgba(4, 10, 26, .7);
+    font-size: 16px;                 /* < 16px provoca zoom en iOS */
+  }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .filtros .btn { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+  .filtros .btn[aria-pressed="true"] { background: var(--oro); color: #1b1303; font-weight: 700; }
+  #conteo { color: var(--tenue); font-size: 13px; margin-bottom: 8px; }
+  #lista { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+  #lista li { display: flex; }
+  #lista button {
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: var(--panel);
+    cursor: pointer;
+    transition: transform .18s, border-color .18s;
+  }
+  #lista button:hover { border-color: var(--oro); transform: translateY(-2px); }
+  #lista small { display: block; color: var(--oro); font-size: 12px; }
+
+  .firma { text-align: center; color: var(--tenue); font-size: 14px; }
+  .firma strong { color: var(--oro); font-family: var(--mono); }
+
+  /* ---------- Pie ---------- */
+  footer {
+    text-align: center;
+    padding: 22px 16px calc(22px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--borde);
+    background: rgba(4, 10, 26, .6);
+    font: italic 17px/1.5 var(--serif);
+    color: var(--oro-claro);
+  }
+
+  @media (min-width: 700px) {
+    main { padding-top: 48px; }
+    .panel { padding: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- Momento 1: bienvenida -->
+    <section id="bienvenida" aria-labelledby="titulo-bienvenida">
+      <p class="antetitulo">Hay algo para ti</p>
+      <h1 id="titulo-bienvenida">Un regalo de Navidad</h1>
+
+      <svg class="regalo" viewBox="0 0 120 120" aria-hidden="true">
+        <rect x="22" y="56" width="76" height="54" rx="6" fill="#1f4286"/>
+        <rect x="52" y="56" width="16" height="54" fill="#f0c46c"/>
+        <g class="tapa">
+          <rect x="16" y="40" width="88" height="20" rx="5" fill="#2b57a8"/>
+          <rect x="52" y="40" width="16" height="20" fill="#ffe6ae"/>
+          <path d="M60 40C48 14 24 20 34 33c6 7 18 7 26 7zM60 40c12-26 36-20 26-7-6 7-18 7-26 7z" fill="none" stroke="#f0c46c" stroke-width="6" stroke-linejoin="round"/>
+        </g>
+      </svg>
+
+      <div class="codigo">
+        <div class="codigo-barra"><i></i><i></i><i></i>navidad.py</div>
+<pre><code><span class="k">class</span> <span class="f">NavidadTree</span>:
+    <span class="k">def</span> <span class="f">abrir</span>(self):
+        <span class="k">return</span> <span class="s">"✨ algo bueno para ti"</span></code></pre>
+      </div>
+
+      <button id="abrir" class="btn btn-oro" type="button">🎁 Abrir regalo</button>
+      <noscript><p>Activa JavaScript para abrir tu regalo.</p></noscript>
+    </section>
+
+    <!-- Momento 2: despliegue principal -->
+    <div id="regalos" hidden>
+      <header class="cabecera">
+        <div class="destello" aria-hidden="true">✦✦✦</div>
+        <h1 id="titulo" tabindex="-1">¡Feliz Navidad!</h1>
+        <p>Próspero 2027</p>
+      </header>
+
+      <div class="codigo">
+        <div class="codigo-barra"><i></i><i></i><i></i>navidad.py</div>
+<pre><code><span class="k">class</span> <span class="f">NavidadTree</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self):
+        self.regalos = [
+            <span class="s">"amor"</span>,
+            <span class="s">"salud"</span>,
+            <span class="s">"paz"</span>,
+            <span class="s">"prosperidad"</span>,
+        ]
+
+    <span class="k">def</span> <span class="f">compartir</span>(self):
+        <span class="k">for</span> regalo <span class="k">in</span> self.regalos:
+            <span class="f">print</span>(<span class="s">f"🎁 {regalo}"</span>)
+
+<span class="f">NavidadTree</span>().compartir()  <span class="c"># con cariño</span></code></pre>
+      </div>
+
+      <section class="panel" aria-label="Mensaje para ti">
+        <div id="tarjeta" aria-live="polite">
+          <span id="categoria" class="etiqueta"></span>
+          <p id="mensaje"></p>
+          <span id="numero"></span>
+        </div>
+        <div class="acciones">
+          <button id="otro" class="btn btn-oro" type="button">✨ Descubrir otro mensaje</button>
+          <button id="copiar" class="btn" type="button">📋 Copiar mensaje</button>
+          <button id="compartir" class="btn" type="button">💬 Compartir por WhatsApp</button>
+        </div>
+        <p id="aviso" role="status"></p>
+      </section>
+
+      <section aria-label="Banco de mensajes">
+        <button id="ver-todos" class="btn" type="button" aria-expanded="false" aria-controls="banco">📚 Ver todos (50)</button>
+        <div id="banco" hidden>
+          <input id="buscar" type="search" placeholder="Buscar: familia, esperanza, trabajo…" aria-label="Buscar mensajes" autocomplete="off">
+          <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+          <p id="conteo" role="status"></p>
+          <ul id="lista"></ul>
+        </div>
+      </section>
+
+      <p class="firma">Hecho con cariño y código por <strong>NelSystems</strong></p>
+    </div>
+  </main>
+
+  <footer>El mejor regalo que ha tenido este mundo es: Cristo.</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- Banco de 50 mensajes, agrupados por categoría ---------- */
+  const BANCO = {
+    Gratitud: [
+      'Gracias por estar. Hay presencias que no hacen ruido y aun así iluminan todo el año.',
+      'Hoy quiero agradecerte los pequeños gestos: esos que quizá olvidaste, pero que yo sigo recordando.',
+      'Que no falten motivos para dar gracias, ni personas con quienes celebrarlos.',
+      'Gracias por cada palabra de ánimo. Llegó justo cuando más falta hacía.',
+      'Este año me enseñó que lo más valioso no se compra: se agradece.',
+      'Si alguna vez dudas de tu huella, recuerda que hay alguien que sonríe al pensar en ti. Gracias.',
+      'Gracias por tu paciencia, tu escucha y tu forma sincera de acompañar.',
+      'Que la gratitud sea la primera luz que enciendas cada mañana de 2027.',
+      'Por las risas compartidas y también por los silencios que no incomodaron: gracias.',
+      'Una buena amistad es un regalo que no necesita envoltura. Gracias por la tuya.',
+      'Gracias por creer en mí, incluso en los días en que yo no lo hacía.',
+      'Que puedas mirar atrás sin amargura y descubrir cuánto bien hubo en el camino.',
+      'Antes de pedir nada al año nuevo, quiero dar gracias por haber coincidido contigo.'
+    ],
+    Familia: [
+      'Que en tu mesa sobren abrazos, historias repetidas y risas que nadie quiera interrumpir.',
+      'La familia no es perfecta, pero es el lugar donde siempre se puede volver a empezar.',
+      'Que tu hogar sea ese rincón donde el cansancio se quita los zapatos y descansa.',
+      'Un abrazo para quienes ya no se sientan a la mesa y siguen viviendo en cada recuerdo.',
+      'Que tengas tiempo de sobra para quienes preguntan si ya llegaste bien a casa.',
+      'A los amigos que se volvieron familia: la Navidad también lleva su nombre.',
+      'Que los niños de tu casa recuerden esta Navidad por el cariño, más que por los regalos.',
+      'Ojalá este año te regale conversaciones largas con quienes más quieres.',
+      'Que ninguna distancia pese más que las ganas de volver a encontrarse.',
+      'Cuida a tus mayores y escucha sus historias: allí hay raíces que sostienen.',
+      'Que haya perdón donde hubo orgullo, y un «te quiero» donde hubo silencio.',
+      'Llama a esa amistad que extrañas. A veces el mejor regalo empieza con un «hola».',
+      'Que el amor de los tuyos te abrigue incluso en los días más fríos.'
+    ],
+    Paz: [
+      'Que encuentres paz no porque todo sea fácil, sino porque ya no cargas sin ayuda.',
+      'Si este año fue difícil, mírate: sigues aquí. Eso también merece celebrarse.',
+      'Que tu corazón descanse de lo que no puede controlar.',
+      'Después de la noche más larga vuelve a amanecer. Que tu amanecer esté cerca.',
+      'Que la salud te acompañe y la calma sea tu compañera de viaje.',
+      'Ojalá sueltes lo que pesa y conserves lo que enseña.',
+      'La esperanza no siempre grita; a veces es apenas levantarse una vez más. Ánimo.',
+      'Que en medio del ruido encuentres un momento quieto para respirar y sonreír.',
+      'Las heridas sanan a su ritmo. Que 2027 te trate con ternura.',
+      'Que tengas la serenidad de ir despacio cuando todo parezca correr.',
+      'Que la paz empiece en ti y alcance a todo el que se acerque.',
+      'Hay nuevas oportunidades esperándote. No te rindas antes de conocerlas.'
+    ],
+    'Propósito': [
+      'Que este año tu trabajo tenga sentido y tu descanso no tenga culpa.',
+      'Sueña en grande, empieza en pequeño y no dejes de avanzar.',
+      'Que cada meta de 2027 te acerque a la persona que quieres ser.',
+      'Tus talentos pueden ser la respuesta que alguien está esperando. Compártelos.',
+      'Que la prosperidad llegue a tus manos y también sepa salir de ellas para ayudar.',
+      'No tengas prisa por llegar lejos; ten claro por qué caminas.',
+      'Que se abran puertas, y que tengas el valor de cruzarlas.',
+      'A quienes trabajan contigo: que nunca falten el respeto, el buen humor y los logros en equipo.',
+      'Un error no es el final del programa: es la pista para escribir una mejor versión.',
+      'Que construyas cosas que duren: confianza, carácter y buenos recuerdos.',
+      'Haz el bien aunque nadie lo aplauda. Las semillas silenciosas también florecen.',
+      'Que 2027 no sea solo un año más, sino uno vivido con intención y alegría.'
+    ]
+  };
+  const MENSAJES = Object.entries(BANCO)
+    .flatMap(([categoria, textos]) => textos.map(texto => ({ categoria, texto })));
+
+  const $ = id => document.getElementById(id);
+  const calma = matchMedia('(prefers-reduced-motion: reduce)');
+  const suave = () => calma.matches ? 'auto' : 'smooth';
+
+  /* ---------- Mensaje destacado ---------- */
+  let actual = -1;
+  let bolsa = [];   // índices pendientes: no se repite ninguno hasta ver los 50
+
+  function mostrar(i) {
+    actual = i;
+    bolsa = bolsa.filter(n => n !== i);
+    $('categoria').textContent = MENSAJES[i].categoria;
+    $('mensaje').textContent = MENSAJES[i].texto;
+    $('numero').textContent = `Mensaje ${i + 1} de ${MENSAJES.length}`;
+    $('aviso').textContent = '';
+    const tarjeta = $('tarjeta');
+    tarjeta.classList.remove('entrando');
+    void tarjeta.offsetWidth;          // reinicia la animación
+    tarjeta.classList.add('entrando');
+  }
+
+  function alAzar() {
+    if (!bolsa.length) bolsa = MENSAJES.map((_, i) => i).filter(i => i !== actual);
+    mostrar(bolsa[Math.floor(Math.random() * bolsa.length)]);
+  }
+
+  /* ---------- Abrir el regalo ---------- */
+  $('abrir').addEventListener('click', () => {
+    $('abrir').disabled = true;
+    if (navigator.vibrate) navigator.vibrate([30, 50, 60]);   // iOS no lo soporta
+    $('bienvenida').classList.add('saliendo');
+    setTimeout(() => {
+      $('bienvenida').hidden = true;
+      $('regalos').hidden = false;
+      $('regalos').classList.add('entrando');
+      alAzar();
+      scrollTo(0, 0);
+      $('titulo').focus({ preventScroll: true });
+      rafaga();
+    }, calma.matches ? 0 : 600);
+  });
+
+  $('otro').addEventListener('click', alAzar);
+
+  /* ---------- Copiar y compartir ---------- */
+  const textoActual = () => `«${MENSAJES[actual].texto}»\n\n🎄 ¡Feliz Navidad y próspero 2027!`;
+
+  async function copiar(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch {
+      // Respaldo para navegadores integrados sin API de portapapeles
+      const area = document.createElement('textarea');
+      area.value = texto;
+      area.readOnly = true;
+      area.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(area);
+      area.select();
+      area.setSelectionRange(0, texto.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { /* sin soporte */ }
+      area.remove();
+      return ok;
+    }
+  }
+
+  $('copiar').addEventListener('click', async () => {
+    const ok = await copiar(textoActual());
+    $('aviso').textContent = ok ? '✓ Mensaje copiado' : 'No se pudo copiar. Mantén pulsado el texto para copiarlo.';
+  });
+
+  const porWhatsApp = texto => {
+    const url = 'https://wa.me/?text=' + encodeURIComponent(texto);
+    const ventana = window.open(url, '_blank');
+    if (ventana) ventana.opener = null;
+    else location.href = url;
+  };
+
+  $('compartir').addEventListener('click', async () => {
+    const pagina = location.protocol.startsWith('http') ? location.href.split('#')[0] : '';
+    const texto = [textoActual(), pagina].filter(Boolean).join('\n');
+    if (!navigator.share) return porWhatsApp(texto);
+    try {
+      await navigator.share({ text: texto });
+    } catch (e) {
+      if (e.name !== 'AbortError') porWhatsApp(texto);   // cancelar no es un error
+    }
+  });
+
+  /* ---------- Banco completo: filtros y buscador ---------- */
+  let filtro = 'Todos';
+  const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  function pintarLista() {
+    const q = normalizar($('buscar').value.trim());
+    const visibles = MENSAJES
+      .map((m, i) => ({ ...m, i }))
+      .filter(m => (filtro === 'Todos' || m.categoria === filtro)
+                && normalizar(`${m.categoria} ${m.texto}`).includes(q));
+
+    $('lista').replaceChildren(...visibles.map(m => {
+      const li = document.createElement('li');
+      const boton = document.createElement('button');
+      const etiqueta = document.createElement('small');
+      boton.type = 'button';
+      etiqueta.textContent = `${m.i + 1} · ${m.categoria}`;
+      boton.append(etiqueta, m.texto);
+      boton.addEventListener('click', () => {
+        mostrar(m.i);
+        $('tarjeta').scrollIntoView({ behavior: suave(), block: 'center' });
+        $('otro').focus({ preventScroll: true });
+      });
+      li.append(boton);
+      return li;
+    }));
+    $('conteo').textContent = visibles.length
+      ? `${visibles.length} mensajes · toca uno para copiarlo o compartirlo`
+      : 'Sin resultados. Prueba con otra palabra.';
+  }
+
+  ['Todos', ...Object.keys(BANCO)].forEach(nombre => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn';
+    b.textContent = nombre;
+    b.setAttribute('aria-pressed', nombre === filtro);
+    b.addEventListener('click', () => {
+      filtro = nombre;
+      [...$('filtros').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+      pintarLista();
+    });
+    $('filtros').append(b);
+  });
+
+  $('buscar').addEventListener('input', pintarLista);
+  $('ver-todos').addEventListener('click', () => {
+    const abrir = $('banco').hidden;
+    $('banco').hidden = !abrir;
+    $('ver-todos').setAttribute('aria-expanded', abrir);
+    $('ver-todos').textContent = abrir ? '✕ Ocultar mensajes' : `📚 Ver todos (${MENSAJES.length})`;
+    if (abrir) pintarLista();
+  });
+
+  /* ---------- Nieve en canvas ---------- */
+  const lienzo = $('nieve');
+  const ctx = lienzo.getContext('2d');
+  let ancho = 0, alto = 0, copos = [], cuadro = 0, antes = 0;
+
+  const copo = (y = Math.random() * alto) => ({
+    x: Math.random() * ancho,
+    y,
+    r: Math.random() * 2.2 + .6,
+    v: Math.random() * 28 + 14,        // px por segundo
+    fase: Math.random() * Math.PI * 2,
+    oro: Math.random() < .12           // destellos dorados
+  });
+
+  function dibujar(dt) {
+    ctx.clearRect(0, 0, ancho, alto);
+    copos = copos.filter(c => {
+      c.y += c.v * dt;
+      c.fase += dt;
+      c.x += Math.sin(c.fase) * 12 * dt;
+      if (c.y > alto + 4) {
+        if (c.extra) return false;
+        c.y = -4;
+        c.x = Math.random() * ancho;
+      }
+      ctx.globalAlpha = c.oro ? .55 + .35 * Math.sin(c.fase * 3) : .35 + c.r / 6;
+      ctx.fillStyle = c.oro ? '#f0c46c' : '#eef2fb';
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fill();
+      return true;
+    });
+  }
+
+  function animar(t) {
+    dibujar(Math.min((t - antes) / 1000 || 0, .05));
+    antes = t;
+    cuadro = requestAnimationFrame(animar);
+  }
+
+  function iniciarNieve() {
+    cancelAnimationFrame(cuadro);
+    if (calma.matches) dibujar(0);     // cielo estático si se pide menos movimiento
+    else cuadro = requestAnimationFrame(animar);
+  }
+
+  // Lluvia dorada breve al abrir el regalo
+  function rafaga() {
+    if (calma.matches) return;
+    for (let i = 0; i < 70; i++) {
+      copos.push({ ...copo(-Math.random() * alto * .5), v: 110 + Math.random() * 130, oro: true, extra: true });
+    }
+  }
+
+  function ajustar() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const nuevoAncho = lienzo.clientWidth;
+    const cambioAncho = nuevoAncho !== ancho;
+    ancho = nuevoAncho;
+    alto = lienzo.clientHeight;
+    lienzo.width = ancho * dpr;
+    lienzo.height = alto * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Solo se regenera si cambia el ancho (la barra de iOS altera el alto al hacer scroll)
+    if (cambioAncho) copos = Array.from({ length: Math.min(Math.round(ancho / 8), 130) }, () => copo());
+    iniciarNieve();
+  }
+
+  addEventListener('resize', ajustar);
+  calma.addEventListener?.('change', iniciarNieve);
+  ajustar();
+})();
+</script>
+</body>
+</html>
